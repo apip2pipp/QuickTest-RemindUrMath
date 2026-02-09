@@ -1,0 +1,395 @@
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RemindUrMath - High School Recall</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/iconify-icon@1.0.8/dist/iconify-icon.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+theme: {
+extend: {
+fontFamily: {
+sans: ['Inter', 'sans-serif'],
+},
+colors: {
+math: {
+accent: '#6366f1', // Indigo
+dark: '#0a0a0a',
+card: '#121212',
+border: '#27272a'
+}
+},
+animation: {
+'fade-in': 'fadeIn 0.5s ease-out forwards',
+'slide-up': 'slideUp 0.4s ease-out forwards',
+},
+keyframes: {
+fadeIn: {
+'0%': { opacity: '0' },
+'100%': { opacity: '1' },
+},
+slideUp: {
+'0%': { opacity: '0', transform: 'translateY(10px)' },
+'100%': { opacity: '1', transform: 'translateY(0)' },
+}
+}
+}
+}
+}
+</script>
+<style>
+body {
+background-color: #000000;
+background-image: 
+    linear-gradient(to right, #18181b 1px, transparent 1px),
+    linear-gradient(to bottom, #18181b 1px, transparent 1px);
+background-size: 4rem 4rem;
+background-position: center top;
+}
+/* Vignette */
+body::after {
+    content: "";
+    position: fixed;
+    top: 0; 
+    left: 0;
+    width: 100%; 
+    height: 100%;
+    background: radial-gradient(circle at center, transparent 0%, #000000 90%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+width: 6px;
+}
+::-webkit-scrollbar-track {
+background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+background: #27272a;
+border-radius: 3px;
+}
+</style></head>
+<body class="text-zinc-300 font-sans antialiased min-h-screen flex flex-col selection:bg-indigo-500/30 selection:text-indigo-200 overflow-x-hidden">
+
+    <!-- Header -->
+    <header class="w-full border-b border-white/5 backdrop-blur-md sticky top-0 z-50 bg-black/50">
+        <div class="max-w-2xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="p-1.5 bg-zinc-900 rounded-md border border-zinc-800 text-indigo-500 flex items-center justify-center">
+                    <iconify-icon icon="solar:calculator-minimalistic-linear" width="20" stroke-width="1.5"></iconify-icon>
+                </div>
+                <span class="text-sm font-medium tracking-tight text-white">RemindUrMath</span>
+            </div>
+            <div id="header-progress" class="hidden flex items-center gap-3 text-xs font-medium text-zinc-500 tabular-nums">
+                <span id="question-tracker">0 / 10</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow flex items-center justify-center p-4 sm:p-6 w-full max-w-2xl mx-auto relative z-10">
+        
+        <!-- Start Screen -->
+        <div id="start-screen" class="w-full text-center space-y-10 animate-fade-in">
+            <div class="space-y-4">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-zinc-900/80 border border-zinc-800 mb-2 shadow-2xl shadow-indigo-900/10">
+                    <iconify-icon class="text-white" icon="solar:square-academic-cap-linear" width="32" stroke-width="1.5"></iconify-icon>
+                </div>
+                <h1 class="text-4xl sm:text-5xl font-semibold text-white tracking-tight">High School Recall</h1>
+                <p class="text-base sm:text-lg text-zinc-400 font-light max-w-md mx-auto leading-relaxed">
+                    It's time to check if you still remember the basics. <br class="hidden sm:block">Algebra, Geometry, and Order of Operations.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left max-w-lg mx-auto">
+                <div class="group bg-zinc-900/40 border border-zinc-800/60 p-4 rounded-xl backdrop-blur-sm transition-colors hover:bg-zinc-900 hover:border-zinc-700">
+                    <div class="flex items-center gap-2 mb-1.5 text-zinc-200">
+                        <iconify-icon icon="solar:formula-linear" width="18" stroke-width="1.5" class="text-indigo-400"></iconify-icon>
+                        <span class="text-sm font-medium">Algebra</span>
+                    </div>
+                    <p class="text-xs text-zinc-500 font-light">Variables &amp; functions.</p>
+                </div>
+                <div class="group bg-zinc-900/40 border border-zinc-800/60 p-4 rounded-xl backdrop-blur-sm transition-colors hover:bg-zinc-900 hover:border-zinc-700">
+                    <div class="flex items-center gap-2 mb-1.5 text-zinc-200">
+                        <iconify-icon icon="solar:ruler-angular-linear" width="18" stroke-width="1.5" class="text-indigo-400"></iconify-icon>
+                        <span class="text-sm font-medium">Geometry</span>
+                    </div>
+                    <p class="text-xs text-zinc-500 font-light">Shapes &amp; theorems.</p>
+                </div>
+                <div class="group bg-zinc-900/40 border border-zinc-800/60 p-4 rounded-xl backdrop-blur-sm transition-colors hover:bg-zinc-900 hover:border-zinc-700">
+                    <div class="flex items-center gap-2 mb-1.5 text-zinc-200">
+                        <iconify-icon icon="solar:graph-new-up-linear" width="18" stroke-width="1.5" class="text-indigo-400"></iconify-icon>
+                        <span class="text-sm font-medium">Logic</span>
+                    </div>
+                    <p class="text-xs text-zinc-500 font-light">Critical thinking.</p>
+                </div>
+            </div>
+
+            <button onclick="startQuiz()" class="group relative inline-flex h-11 items-center justify-center overflow-hidden rounded-full bg-white px-8 font-medium text-black transition-all duration-300 hover:bg-zinc-200 hover:scale-[1.01] focus:outline-none focus:ring-2 focus:ring-zinc-400 focus:ring-offset-2 focus:ring-offset-black">
+                <span class="mr-2 text-sm">Begin Exam</span>
+                <iconify-icon class="transition-transform group-hover:translate-x-0.5" icon="solar:arrow-right-linear" width="16" stroke-width="1.5"></iconify-icon>
+            </button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="hidden w-full space-y-6 animate-slide-up max-w-lg">
+            <!-- Progress Bar -->
+            <div class="w-full bg-zinc-900 rounded-full h-0.5 overflow-hidden">
+                <div id="progress-fill" class="bg-indigo-500 h-full rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="bg-zinc-900/60 border border-zinc-800 rounded-2xl p-6 sm:p-8 shadow-2xl backdrop-blur-md relative overflow-hidden">
+                <!-- Decorative background glow -->
+                <div class="absolute -top-20 -right-20 w-64 h-64 bg-indigo-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="relative z-10">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-800/50 border border-zinc-700/50 text-xs font-medium text-zinc-400 tracking-wide" id="question-category">
+                            ALGEBRA
+                        </span>
+                    </div>
+                    
+                    <h2 id="question-text" class="text-xl sm:text-2xl font-medium text-white leading-snug tracking-tight mb-8">
+                        <!-- Question goes here -->
+                    </h2>
+
+                    <div id="options-container" class="grid grid-cols-1 gap-2.5">
+                        <!-- Options injected via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Navigation -->
+            <div class="flex items-center justify-end pt-2">
+                <button id="next-btn" onclick="nextQuestion()" disabled="" class="inline-flex items-center justify-center h-9 px-5 rounded-full bg-white text-black text-sm font-medium transition-all disabled:opacity-30 disabled:cursor-not-allowed hover:bg-zinc-200">
+                    Next
+                </button>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="hidden w-full max-w-md mx-auto text-center space-y-8 animate-slide-up">
+            <div class="relative inline-flex items-center justify-center">
+                <svg class="w-32 h-32 transform -rotate-90">
+                    <circle cx="64" cy="64" r="60" stroke="currentColor" stroke-width="4" fill="transparent" class="text-zinc-800"></circle>
+                    <circle id="score-circle" cx="64" cy="64" r="60" stroke="currentColor" stroke-width="4" fill="transparent" class="text-indigo-500 transition-all duration-1000 ease-out" stroke-dasharray="377" stroke-dashoffset="377" stroke-linecap="round"></circle>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                    <span id="grade-display" class="text-4xl font-semibold text-white tracking-tight">F</span>
+                    <span id="score-percentage" class="text-xs text-zinc-500 font-medium tracking-wide mt-1">0%</span>
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <h2 id="rank-title" class="text-2xl font-medium text-white tracking-tight">Needs Improvement</h2>
+                <p id="rank-desc" class="text-sm text-zinc-400 font-light max-w-xs mx-auto leading-relaxed">Time to dust off those old textbooks.</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 text-sm">
+                <div class="bg-zinc-900/50 border border-zinc-800 p-3 rounded-lg flex flex-col gap-1">
+                    <span class="block text-zinc-500 text-[10px] uppercase tracking-wider">Correct</span>
+                    <span id="correct-count" class="text-lg font-medium text-emerald-400/90">0</span>
+                </div>
+                <div class="bg-zinc-900/50 border border-zinc-800 p-3 rounded-lg flex flex-col gap-1">
+                    <span class="block text-zinc-500 text-[10px] uppercase tracking-wider">Mistakes</span>
+                    <span id="incorrect-count" class="text-lg font-medium text-rose-400/90">0</span>
+                </div>
+            </div>
+
+            <button onclick="location.reload()" class="w-full h-10 rounded-full border border-zinc-700 text-zinc-300 text-sm font-medium hover:bg-zinc-800 hover:text-white transition-colors flex items-center justify-center gap-2">
+                <iconify-icon icon="solar:restart-linear" width="16"></iconify-icon>
+                Retake Exam
+            </button>
+        </div>
+
+    </main>
+
+    <footer class="py-6 text-center text-[10px] uppercase tracking-widest text-zinc-700 relative z-10">
+        <p>RemindUrMath © 2024</p>
+    </footer>
+
+    <script>
+        const questions = [
+            // Order of Operations / Arithmetic
+            { category: "Arithmetic", text: "Solve: 6 ÷ 2(1 + 2)", options: ["1", "9", "3", "0"], correct: 1 },
+            { category: "Arithmetic", text: "What is 20% of 150?", options: ["30", "15", "25", "50"], correct: 0 },
+            
+            // Algebra
+            { category: "Algebra", text: "Solve for x: 2x - 4 = 10", options: ["x = 3", "x = 5", "x = 6", "x = 7"], correct: 3 },
+            { category: "Algebra", text: "What is the slope of the line: y = 3x - 5?", options: ["-5", "3", "5", "1/3"], correct: 1 },
+            { category: "Algebra", text: "Factorize: x² - 9", options: ["(x-3)(x+3)", "(x-9)(x+1)", "(x-3)(x-3)", "(x+9)(x-1)"], correct: 0 },
+            { category: "Algebra", text: "If f(x) = x², what is f(-4)?", options: ["-16", "16", "8", "-8"], correct: 1 },
+
+            // Geometry
+            { category: "Geometry", text: "What is the sum of angles in a triangle?", options: ["360°", "90°", "180°", "270°"], correct: 2 },
+            { category: "Geometry", text: "Pythagorean Theorem applies to which triangles?", options: ["Isosceles", "Right-angled", "Equilateral", "Scalene"], correct: 1 },
+            { category: "Geometry", text: "Calculate the area of a circle with radius 2.", options: ["4π", "2π", "π", "8π"], correct: 0 },
+            
+            // Calculus / Trig (Light)
+            { category: "Trigonometry", text: "What is sin(90°)?", options: ["0", "1", "-1", "0.5"], correct: 1 },
+            { category: "Calculus", text: "What is the derivative of 2x?", options: ["x", "2", "2x", "0"], correct: 1 },
+            { category: "Logarithms", text: "Solve: log₁₀(100)", options: ["10", "1", "2", "100"], correct: 2 },
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let selectedOption = null;
+
+        // DOM Elements
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultsScreen = document.getElementById('results-screen');
+        const headerProgress = document.getElementById('header-progress');
+        
+        const questionText = document.getElementById('question-text');
+        const questionCategory = document.getElementById('question-category');
+        const optionsContainer = document.getElementById('options-container');
+        const progressFill = document.getElementById('progress-fill');
+        const questionTracker = document.getElementById('question-tracker');
+        const nextBtn = document.getElementById('next-btn');
+
+        function startQuiz() {
+            startScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+            headerProgress.classList.remove('hidden');
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const q = questions[currentQuestion];
+            questionText.innerText = q.text;
+            questionCategory.innerText = q.category.toUpperCase();
+            questionTracker.innerText = `${currentQuestion + 1} / ${questions.length}`;
+            
+            // Update Progress
+            const progressPct = ((currentQuestion) / questions.length) * 100;
+            progressFill.style.width = `${progressPct}%`;
+
+            optionsContainer.innerHTML = '';
+            selectedOption = null;
+            nextBtn.disabled = true;
+            nextBtn.innerText = currentQuestion === questions.length - 1 ? 'Finish' : 'Next';
+
+            q.options.forEach((opt, index) => {
+                const btn = document.createElement('div');
+                btn.className = `
+                    relative group flex items-center p-3.5 rounded-lg border border-zinc-800 bg-zinc-900/50 
+                    cursor-pointer transition-all duration-200 hover:bg-zinc-800 hover:border-zinc-700
+                `;
+                btn.onclick = () => selectOption(index, btn);
+                btn.innerHTML = `
+                    <div class="flex items-center justify-center w-4 h-4 rounded-full border border-zinc-600 mr-3.5 transition-colors group-hover:border-zinc-400 radio-circle">
+                        <div class="w-2 h-2 rounded-full bg-white opacity-0 transition-opacity"></div>
+                    </div>
+                    <span class="text-sm font-light text-zinc-300 group-hover:text-white transition-colors">${opt}</span>
+                `;
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function selectOption(index, element) {
+            // clear previous styles
+            Array.from(optionsContainer.children).forEach(child => {
+                child.classList.remove('border-indigo-500', 'bg-indigo-500/10');
+                child.classList.add('border-zinc-800', 'bg-zinc-900/50');
+                child.querySelector('.radio-circle').classList.remove('border-indigo-500', 'bg-indigo-500');
+                child.querySelector('.radio-circle').classList.add('border-zinc-600');
+                child.querySelector('.radio-circle div').classList.add('opacity-0');
+            });
+
+            // Set active style
+            selectedOption = index;
+            element.classList.remove('border-zinc-800', 'bg-zinc-900/50');
+            element.classList.add('border-indigo-500', 'bg-indigo-500/10');
+            
+            const radio = element.querySelector('.radio-circle');
+            radio.classList.remove('border-zinc-600');
+            radio.classList.add('border-indigo-500', 'bg-indigo-500');
+            radio.querySelector('div').classList.remove('opacity-0');
+
+            nextBtn.disabled = false;
+        }
+
+        function nextQuestion() {
+            if (selectedOption === null) return;
+
+            if (selectedOption === questions[currentQuestion].correct) {
+                score++;
+            }
+
+            currentQuestion++;
+
+            if (currentQuestion < questions.length) {
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            quizScreen.classList.add('hidden');
+            headerProgress.classList.add('hidden');
+            resultsScreen.classList.remove('hidden');
+
+            const percentage = Math.round((score / questions.length) * 100);
+            document.getElementById('score-percentage').innerText = `${percentage}% Accuracy`;
+            document.getElementById('correct-count').innerText = score;
+            document.getElementById('incorrect-count').innerText = questions.length - score;
+
+            // Animate Circle
+            const circle = document.getElementById('score-circle');
+            const circumference = 377; // 2 * pi * 60
+            const offset = circumference - (percentage / 100) * circumference;
+            // Delay slightly
+            setTimeout(() => {
+                circle.style.strokeDashoffset = offset;
+            }, 100);
+
+            // Determine Rank
+            let grade = "F";
+            let title = "Needs Improvement";
+            let desc = "You might need a refresher course.";
+            let color = "text-rose-500";
+
+            if (percentage >= 100) {
+                grade = "A+";
+                title = "Perfect Score";
+                desc = "You are mathematically gifted.";
+                color = "text-indigo-400";
+            } else if (percentage >= 90) {
+                grade = "A";
+                title = "Excellent";
+                desc = "High distinction.";
+                color = "text-indigo-400";
+            } else if (percentage >= 80) {
+                grade = "B";
+                title = "Very Good";
+                desc = "Solid understanding of the basics.";
+                color = "text-emerald-400";
+            } else if (percentage >= 70) {
+                grade = "C";
+                title = "Average";
+                desc = "You passed, but barely.";
+                color = "text-yellow-400";
+            } else if (percentage >= 50) {
+                grade = "D";
+                title = "Below Average";
+                desc = "A lot of guessing happened here.";
+                color = "text-orange-400";
+            }
+
+            const gradeDisplay = document.getElementById('grade-display');
+            gradeDisplay.innerText = grade;
+            gradeDisplay.className = `text-5xl font-semibold tracking-tight ${color}`;
+            
+            document.getElementById('rank-title').innerText = title;
+            document.getElementById('rank-desc').innerText = desc;
+        }
+    </script>
+
+</body></html>
